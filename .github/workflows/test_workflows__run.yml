@@ -22,7 +22,7 @@ jobs:
   algorithmic-exercises_requirements:
     needs: default
     if: false # FIXME takes forever
-    name: "algorithmic-exercises: requirements*.txt"
+    name: "pipx -r algorithmic-exercises/ requirements*.txt"
     uses: ./.github/workflows/run.yml
     with:
       audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.txt
@@ -30,7 +30,7 @@ jobs:
 
   algorithmic-exercises_requirements_require-hashes:
     needs: default
-    name: "algorithmic-exercises: requirements.poetry.*.txt"
+    name: "pipx -r algorithmic-exercises/ requirements.poetry.*.txt"
     uses: ./.github/workflows/run.yml
     with:
       pip-audit_cli_arguments: "--require-hashes --disable-pip"
@@ -53,7 +53,7 @@ jobs:
           - "3.13"
           - "3.14"
 
-    name: python @ ${{ matrix.python-version }}
+    name: pipx @ python@${{ matrix.python-version }}
     uses: ./.github/workflows/run.yml
     with:
       python-version: ${{ matrix.python-version }}
@@ -72,7 +72,7 @@ jobs:
           - uv
           - misc1
 
-    name: "pipx install -r ${{ matrix.example }}"
+    name: "pipx -r ${{ matrix.example }}"
     uses: ./.github/workflows/run.yml
     with:
       audit-requirements-file: ./python/${{ matrix.example }}/requirements.pipx.txt
