@@ -73,9 +73,9 @@ pycodestyle==2.12.1 ; python_version >= "3.12" and python_full_version < "4.0.0"
 pyflakes==3.2.0 ; python_version >= "3.12" and python_full_version < "4.0.0" \
     --hash=sha256:1c61603ff154621fb2a9172037d84dca3500def8c8b630657d1701f026f8af3f \
     --hash=sha256:84b5be138a2dfbb40689ca07e2152deb896a65c3a3e24c251c5c62489568074a
-pylint==3.3.3 ; python_version >= "3.12" and python_full_version < "4.0.0" \
-    --hash=sha256:07c607523b17e6d16e2ae0d7ef59602e332caa762af64203c24b41c27139f36a \
-    --hash=sha256:26e271a2bc8bce0fc23833805a9076dd9b4d5194e2a02164942cb3cdc37b4183
+pylint==4.0.9 ; python_version >= "3.12" and python_full_version < "4.0.0" \
+    --hash=sha256:6f1305780229ae720e89b8aff2b3ff857cbb268fbab98c8b586960267667ad34 \
+    --hash=sha256:c4ba5bbaf1e70ecf05f08cd7d6091ea04824b79a2b2d9f5b10dc25fc34cb1124
 pyright==1.1.391 ; python_version >= "3.12" and python_full_version < "4.0.0" \
     --hash=sha256:54fa186f8b3e8a55a44ebfa842636635688670c6896dcf6cf4a7fc75062f4d15 \
     --hash=sha256:66b2d42cdf5c3cbab05f2f4b76e8bec8aa78e679bfa0b6ad7b923d9e027cadb2
