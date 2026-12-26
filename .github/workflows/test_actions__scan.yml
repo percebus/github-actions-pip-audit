@@ -75,7 +75,7 @@ jobs:
       - uses: percebus/github-actions-pipx/.github/actions/install@main
       - uses: $/.github/actions/scan
         with:
-          requirements-file: ./python/${{ matrix.example }}/requirements.pipx.txt
+          requirements-file: ./python/pipx/${{ matrix.example }}/requirements.pipx.txt
 
   #
   algorithmic-exercises_requirements-file_frozen__matrix:
@@ -99,7 +99,7 @@ jobs:
       - uses: percebus/github-actions-pipx/.github/actions/install@main
       - uses: $/.github/actions/scan
         with:
-          requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
+          requirements-file: ./python/requirements/algorithmic-exercises/${{ matrix.example }}
 
   #
   algorithmic-exercises__matrix:
@@ -133,7 +133,7 @@ jobs:
       - uses: percebus/github-actions-pipx/.github/actions/install@main
       - uses: $/.github/actions/scan
         with:
-          requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
+          requirements-file: ./python/requirements/algorithmic-exercises/${{ matrix.example }}
 
   #
   algorithmic-exercises_require-hashes_disable-pip__matrix:
@@ -158,5 +158,5 @@ jobs:
       - uses: percebus/github-actions-pipx/.github/actions/install@main
       - uses: $/.github/actions/scan
         with:
-          requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
+          requirements-file: ./python/requirements/algorithmic-exercises/${{ matrix.example }}
           pip-audit_cli_arguments: "--require-hashes --disable-pip"
