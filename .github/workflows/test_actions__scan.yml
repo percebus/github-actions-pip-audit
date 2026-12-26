@@ -50,7 +50,7 @@ jobs:
       - uses: $/.github/actions/scan
 
   #
-  requirements-file__matrix:
+  pipx_requirements-file__matrix:
     needs: default
     runs-on: ubuntu-latest
 
@@ -59,9 +59,12 @@ jobs:
       max-parallel: 6
       matrix:
         example:
-          - uv-empty-project/requirements.pipx.txt
+          - pypyr/requirements.pipx.txt
+          - poetry/requirements.pipx.txt
+          - uv/requirements.pipx.txt
+          - misc1/requirements.pipx.txt
 
-    name: "-r ${{ matrix.example }}"
+    name: "pip install -r ${{ matrix.example }}"
     steps:
       - uses: percebus/github-actions-common/.github/actions/checkout@main
       - uses: percebus/github-actions-python/.github/actions/setup@main
@@ -72,7 +75,7 @@ jobs:
           requirements-file: ./python/${{ matrix.example }}
 
   #
-  algorithmic-exercises__matrix:
+  algorithmic-exercises_requirements-file_frozen__matrix:
     needs: default
     if: false # FIXME takes forever
     runs-on: ubuntu-latest
@@ -93,9 +96,10 @@ jobs:
       - uses: $/.github/actions/scan
         with:
           requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
+          pip-audit_cli_arguments: "--require-hashes"
 
   #
-  algorithmic-exercises_require-hashes__matrix:
+  algorithmic-exercises__matrix:
     needs: default
     runs-on: ubuntu-latest
 
@@ -126,7 +130,6 @@ jobs:
       - uses: $/.github/actions/scan
         with:
           requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
-          pip-audit_cli_arguments: "--require-hashes"
 
   #
   algorithmic-exercises_require-hashes_disable-pip__matrix:
