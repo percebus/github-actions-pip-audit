@@ -33,7 +33,7 @@ dependencies:
             - 'actions/checkout@v7.0.1'
     'percebus/github-actions-pip-audit@main':
         ref: 'main'
-        commit: 'sha256-6feb9c79e530726dd8a4132f679b21edc5d873b6b7dcd8e3b507844fc010c0d5'
+        commit: 'sha256-2076990733e8310ccd933c0766b1f346ca41be965954e05113370a14bf0017a1'
         owner_id: 5483088
         repo_id: 1511809024
     'percebus/github-actions-pip@main':
@@ -43,7 +43,7 @@ dependencies:
         repo_id: 933782845
     'percebus/github-actions-pipx@main':
         ref: 'main'
-        commit: 'sha1-73e33f685bc4e16a9e5f3adb8057e57fc0fd6436'
+        commit: 'sha1-8a33d90cc70601d10b787ec1e3be8e69a24070a6'
         owner_id: 5483088
         repo_id: 934490815
     'percebus/github-actions-python@main':
