@@ -59,12 +59,12 @@ jobs:
       max-parallel: 6
       matrix:
         example:
-          - pypyr/requirements.pipx.txt
-          - poetry/requirements.pipx.txt
-          - uv/requirements.pipx.txt
-          - misc1/requirements.pipx.txt
+          - pypyr
+          - poetry
+          - uv
+          - misc1
 
-    name: "pip install -r ${{ matrix.example }}"
+    name: "pipx install -r ${{ matrix.example }}/"
     steps:
       - uses: percebus/github-actions-common/.github/actions/checkout@main
       - uses: percebus/github-actions-python/.github/actions/setup@main
@@ -72,7 +72,7 @@ jobs:
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
       - uses: $/.github/actions/scan
         with:
-          requirements-file: ./python/${{ matrix.example }}
+          requirements-file: ./python/${{ matrix.example }}/requirements.pipx.txt
 
   #
   algorithmic-exercises_requirements-file_frozen__matrix:

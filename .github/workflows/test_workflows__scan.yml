@@ -79,7 +79,7 @@ jobs:
           - uv
           - misc1
 
-    name: "pipx install -r ${{ matrix.example }}"
+    name: "pipx install -r ${{ matrix.example }}/"
     uses: ./.github/workflows/scan.yml
     with:
       audit-requirements-file: ./python/${{ matrix.example }}/requirements.pipx.txt
