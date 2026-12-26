@@ -40,7 +40,6 @@ jobs:
 
   algorithmic-exercises_requirements-file_ideal:
     needs: default
-    if: false # FIXME takes forever
     name: "algorithmic-exercises (ideal)"
     uses: ./.github/workflows/scan.yml
     with:
