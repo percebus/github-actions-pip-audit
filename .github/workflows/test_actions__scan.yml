@@ -77,7 +77,6 @@ jobs:
   #
   algorithmic-exercises_requirements-file_frozen__matrix:
     needs: default
-    if: false # FIXME takes forever
     runs-on: ubuntu-latest
 
     strategy:
@@ -96,7 +95,6 @@ jobs:
       - uses: $/.github/actions/scan
         with:
           requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
-          pip-audit_cli_arguments: "--disable-pip"
 
   #
   algorithmic-exercises__matrix:
