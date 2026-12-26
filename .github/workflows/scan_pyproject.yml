@@ -150,7 +150,7 @@ jobs:
           pip_cli_options: ${{ inputs.pip_cli_options }}
           requirements-file: ${{ inputs.upgrade-requirements-file }}
 
-      # TODO? pin version?
+      # XXX? use requirements.pipx.txt instead?
       - name: pipx install pip-audit
         run: pipx install pip-audit
 
