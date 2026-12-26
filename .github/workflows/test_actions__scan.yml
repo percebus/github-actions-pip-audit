@@ -23,6 +23,7 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
+      - uses: percebus/github-actions-pipx/.github/actions/install@main
       - uses: $/.github/actions/scan
 
   #
@@ -47,6 +48,7 @@ jobs:
 
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
+      - uses: percebus/github-actions-pipx/.github/actions/install@main
       - uses: $/.github/actions/scan
 
   #
@@ -70,6 +72,7 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
+      - uses: percebus/github-actions-pipx/.github/actions/install@main
       - uses: $/.github/actions/scan
         with:
           requirements-file: ./python/${{ matrix.example }}/requirements.pipx.txt
@@ -93,6 +96,7 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
+      - uses: percebus/github-actions-pipx/.github/actions/install@main
       - uses: $/.github/actions/scan
         with:
           requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
@@ -126,6 +130,7 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
+      - uses: percebus/github-actions-pipx/.github/actions/install@main
       - uses: $/.github/actions/scan
         with:
           requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
@@ -150,6 +155,7 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
+      - uses: percebus/github-actions-pipx/.github/actions/install@main
       - uses: $/.github/actions/scan
         with:
           requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
