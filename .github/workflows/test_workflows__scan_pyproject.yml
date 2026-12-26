@@ -1,4 +1,4 @@
-name: Test workflows/run_path
+name: Test workflows/scan_pyproject
 
 on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
@@ -17,13 +17,9 @@ permissions:
 
 jobs:
   default:
-    uses: ./.github/workflows/run_path.yml
+    uses: ./.github/workflows/scan_pyproject.yml
     with:
       project_path: ./python/uv-empty-pyproject
-
-  root:
-    needs: default
-    uses: ./.github/workflows/run_path.yml
 
   #
   python__matrix:
@@ -37,7 +33,7 @@ jobs:
           - "3.14"
 
     name: python @ ${{ matrix.python-version }}
-    uses: ./.github/workflows/run_path.yml
+    uses: ./.github/workflows/scan_pyproject.yml
     with:
       project_path: ./python/uv-empty-pyproject
       python-version: ${{ matrix.python-version }}
@@ -54,6 +50,6 @@ jobs:
           - algorithmic-exercises_poetry
 
     name: ${{ matrix.example }}
-    uses: ./.github/workflows/run_path.yml
+    uses: ./.github/workflows/scan_pyproject.yml
     with:
       project_path: ./python/${{ matrix.example }}

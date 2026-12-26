@@ -45,7 +45,7 @@ on:
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       #
-      # NOTE: vvv run
+      # NOTE: vvv scan
       pip-audit_cli_arguments:
         type: string
         description: Options to pass to the pip-audit command
@@ -69,7 +69,7 @@ on:
         description: Whether to continue on error
         required: false
         default: false
-      # NOTE: ^^^ run
+      # NOTE: ^^^ scan
 
 permissions:
   contents: read
@@ -87,7 +87,7 @@ jobs:
   # NOTE: is this job redundant?
   # does dependency-review-action accomplish the same, and more?
   pip-audit:
-    uses: ./.github/workflows/run.yml
+    uses: ./.github/workflows/scan.yml
     name: pipx
     secrets:
       # github-actions-common/.../checkout
@@ -103,7 +103,7 @@ jobs:
       pip_cli_options: ${{ inputs.pip_cli_options }}
       upgrade-requirements-file: ${{ inputs.upgrade-requirements-file }}
 
-      # github-actions-pip-audit/.../run
+      # github-actions-pip-audit/.../scan
       pip-audit_cli_arguments: ${{ inputs.pip-audit_cli_arguments }}
       audit-requirements-file: ${{ inputs.audit-requirements-file }}
       release-requirements-file: ${{ inputs.release-requirements-file }}

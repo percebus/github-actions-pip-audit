@@ -1,4 +1,4 @@
-name: Test workflows/run
+name: Test workflows/scan
 
 on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
@@ -17,13 +17,13 @@ permissions:
 
 jobs:
   default:
-    uses: ./.github/workflows/run.yml
+    uses: ./.github/workflows/scan.yml
 
   algorithmic-exercises_requirements:
     needs: default
     if: false # FIXME takes forever
     name: "algorithmic-exercises/ requirements*.txt"
-    uses: ./.github/workflows/run.yml
+    uses: ./.github/workflows/scan.yml
     with:
       audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.txt
       release-requirements-file: ./python/algorithmic-exercises_pip/requirements.release.txt
@@ -31,7 +31,7 @@ jobs:
   algorithmic-exercises_requirements_require-hashes:
     needs: default
     name: "algorithmic-exercises/ requirements.poetry.*.txt"
-    uses: ./.github/workflows/run.yml
+    uses: ./.github/workflows/scan.yml
     with:
       pip-audit_cli_arguments: "--require-hashes --disable-pip"
       audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.poetry.dev.txt
@@ -42,7 +42,7 @@ jobs:
     needs: default
     if: false # FIXME takes forever
     name: "algorithmic-exercises (ideal)"
-    uses: ./.github/workflows/run.yml
+    uses: ./.github/workflows/scan.yml
     with:
       audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.txt
       release-requirements-file: ./python/algorithmic-exercises_pip/requirements.poetry.main.txt
@@ -61,7 +61,7 @@ jobs:
           - "3.14"
 
     name: pipx @ python@${{ matrix.python-version }}
-    uses: ./.github/workflows/run.yml
+    uses: ./.github/workflows/scan.yml
     with:
       python-version: ${{ matrix.python-version }}
 
@@ -80,6 +80,6 @@ jobs:
           - misc1
 
     name: "pipx install -r ${{ matrix.example }}"
-    uses: ./.github/workflows/run.yml
+    uses: ./.github/workflows/scan.yml
     with:
       audit-requirements-file: ./python/${{ matrix.example }}/requirements.pipx.txt

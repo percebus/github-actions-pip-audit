@@ -6,13 +6,13 @@ workflows:
     '.github/workflows/github.yml': []
     '.github/workflows/prettier-check.yml': []
     '.github/workflows/pull_request.yml': []
-    '.github/workflows/test_actions__run.yml':
+    '.github/workflows/test_actions__scan.yml':
         - 'percebus/github-actions-common@main'
         - 'percebus/github-actions-pip@main'
         - 'percebus/github-actions-pipx@main'
         - 'percebus/github-actions-python@main'
-    '.github/workflows/test_workflows__run.yml': []
-    '.github/workflows/test_workflows__run_path.yml': []
+    '.github/workflows/test_workflows__scan.yml': []
+    '.github/workflows/test_workflows__scan_pyproject.yml': []
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'

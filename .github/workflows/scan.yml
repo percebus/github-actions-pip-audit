@@ -1,4 +1,4 @@
-name: "(pipx run) pip-audit {path}"
+name: "(pipx run) pip-audit --requirement"
 
 on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
@@ -39,26 +39,31 @@ on:
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       #
-      # NOTE: vvv run
-      project_path:
-        type: string
-        description: Path to the requirements file
-        required: false
-        default: .
-
+      # NOTE: vvv scan
       pip-audit_cli_arguments:
         type: string
         description: Options to pass to the pip-audit command
         required: false
-        # default: "--locked" # FIXME
-        default: "" # XXX
+        default: ""
+
+      audit-requirements-file:
+        type: string
+        description: Path to the requirements file
+        required: false
+        default: ./requirements.txt
+
+      release-requirements-file:
+        type: string
+        description: Path to the requirements file
+        required: false
+        default: ""
 
       continue-on-error:
         type: boolean
-        description: Continue on error
+        description: Whether to continue on error
         required: false
-        default: true
-      # NOTE: ^^^ run
+        default: false
+      # NOTE: ^^^ scan
 
   workflow_call: # SRC: https://docs.github.com/en/actions/using-workflows/reusing-workflows
     secrets:
@@ -104,26 +109,31 @@ on:
       # NOTE: ^^^ github-actions-pip/.../install-upgrade
 
       #
-      # NOTE: vvv run
-      project_path:
-        type: string
-        description: Path to the requirements file
-        required: false
-        default: .
-
+      # NOTE: vvv scan
       pip-audit_cli_arguments:
         type: string
         description: Options to pass to the pip-audit command
         required: false
-        # default: "--locked" # FIXME
-        default: "" # XXX
+        default: ""
+
+      audit-requirements-file:
+        type: string
+        description: Path to the requirements file
+        required: false
+        default: ./requirements.txt
+
+      release-requirements-file:
+        type: string
+        description: Path to the requirements file
+        required: false
+        default: ""
 
       continue-on-error:
         type: boolean
-        description: Continue on error
+        description: Whether to continue on error
         required: false
-        default: true
-      # NOTE: ^^^ run
+        default: false
+      # NOTE: ^^^ scan
 
 permissions:
   contents: read
@@ -154,7 +164,19 @@ jobs:
       - name: pipx install pip-audit
         run: pipx install pip-audit
 
-      # TODO? use gh-action-pip-audit? SEE: https://github.com/pypa/gh-action-pip-audit
-      - run: pip-audit ${{ inputs.project_path }} ${{ inputs.pip-audit_cli_arguments }}
-        name: pip-audit
+      # - uses: percebus/github-actions-pip-audit/.github/actions/scan@main # TODO
+      - uses: percebus/github-actions-pipx/.github/actions/run_pip-audit@main # XXX
+        continue-on-error: true
+        with:
+          requirements-file: ${{ inputs.audit-requirements-file }}
+          pip-audit_cli_arguments: ${{ inputs.pip-audit_cli_arguments }}
+          continue-on-error: "true"
+
+      # - uses: percebus/github-actions-pip-audit/.github/actions/scan@main # TODO
+      - uses: percebus/github-actions-pipx/.github/actions/run_pip-audit@main # XXX
+        if: ${{ inputs.release-requirements-file != '' }}
         continue-on-error: ${{ fromJSON(format('{0}', inputs.continue-on-error)) }}
+        with:
+          requirements-file: ${{ inputs.release-requirements-file }}
+          pip-audit_cli_arguments: ${{ inputs.pip-audit_cli_arguments }}
+          continue-on-error: ${{ fromJSON(format('{0}', inputs.continue-on-error)) && 'true' || 'false' }}

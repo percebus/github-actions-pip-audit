@@ -1,4 +1,4 @@
-name: Test actions/run
+name: Test actions/scan
 
 on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
@@ -23,7 +23,7 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
-      - uses: $/.github/actions/run
+      - uses: $/.github/actions/scan
 
   #
   python__matrix:
@@ -47,7 +47,7 @@ jobs:
 
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
-      - uses: $/.github/actions/run
+      - uses: $/.github/actions/scan
 
   #
   requirements-file__matrix:
@@ -67,7 +67,7 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
-      - uses: $/.github/actions/run
+      - uses: $/.github/actions/scan
         with:
           requirements-file: ./python/${{ matrix.example }}
 
@@ -90,7 +90,7 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
-      - uses: $/.github/actions/run
+      - uses: $/.github/actions/scan
         with:
           requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
 
@@ -123,7 +123,7 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
-      - uses: $/.github/actions/run
+      - uses: $/.github/actions/scan
         with:
           requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
           pip-audit_cli_arguments: "--require-hashes"
@@ -148,7 +148,7 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
-      - uses: $/.github/actions/run
+      - uses: $/.github/actions/scan
         with:
           requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}
           pip-audit_cli_arguments: "--require-hashes --disable-pip"
