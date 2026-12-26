@@ -43,7 +43,7 @@ jobs:
     name: "algorithmic-exercises (ideal)"
     uses: ./.github/workflows/scan.yml
     with:
-      pip-audit_cli_arguments: "--require-hashes --disable-pip"
+      pip-audit_cli_arguments: "--disable-pip"
       audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.frozen.txt
       release-requirements-file: ./python/algorithmic-exercises_pip/requirements.poetry.main.txt
       continue-on-error: true
