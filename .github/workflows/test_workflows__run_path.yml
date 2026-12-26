@@ -1,4 +1,4 @@
-name: Test workflows/run_pip-audit_path
+name: Test workflows/run_path
 
 on:
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
