@@ -19,7 +19,7 @@ jobs:
   default:
     uses: ./.github/workflows/scan_pyproject.yml
     with:
-      project_path: ./python/uv-empty-pyproject
+      project_path: ./python/pyproject/uv-empty
 
   #
   python__matrix:
@@ -35,7 +35,7 @@ jobs:
     name: python @ ${{ matrix.python-version }}
     uses: ./.github/workflows/scan_pyproject.yml
     with:
-      project_path: ./python/uv-empty-pyproject
+      project_path: ./python/pyproject/uv-empty
       python-version: ${{ matrix.python-version }}
 
   #
@@ -46,10 +46,10 @@ jobs:
       max-parallel: 6
       matrix:
         example:
-          # FIXME doesn't find vulnerabilities
-          - algorithmic-exercises_poetry
+          # - uv-empty # already tested in default
+          - algorithmic-exercises # FIXME doesn't find vulnerabilities
 
     name: ${{ matrix.example }}
     uses: ./.github/workflows/scan_pyproject.yml
     with:
-      project_path: ./python/${{ matrix.example }}
+      project_path: ./python/pyproject/${{ matrix.example }}
