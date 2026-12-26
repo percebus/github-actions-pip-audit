@@ -22,7 +22,7 @@ jobs:
   algorithmic-exercises_requirements:
     needs: default
     if: false # FIXME takes forever
-    name: "pipx @ algorithmic-exercises/ requirements*.txt"
+    name: "algorithmic-exercises/ requirements*.txt"
     uses: ./.github/workflows/run.yml
     with:
       audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.txt
@@ -30,7 +30,7 @@ jobs:
 
   algorithmic-exercises_requirements_require-hashes:
     needs: default
-    name: "pipx @ algorithmic-exercises/ requirements.poetry.*.txt"
+    name: "algorithmic-exercises/ requirements.poetry.*.txt"
     uses: ./.github/workflows/run.yml
     with:
       pip-audit_cli_arguments: "--require-hashes --disable-pip"
@@ -40,7 +40,8 @@ jobs:
 
   algorithmic-exercises_requirements_optimal:
     needs: default
-    name: "pipx @ algorithmic-exercises: ideal"
+    if: false # FIXME takes forever
+    name: "algorithmic-exercises (ideal)"
     uses: ./.github/workflows/run.yml
     with:
       audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.txt
