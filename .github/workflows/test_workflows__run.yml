@@ -22,7 +22,7 @@ jobs:
   algorithmic-exercises_requirements:
     needs: default
     if: false # FIXME takes forever
-    name: "pipx -r algorithmic-exercises/ requirements*.txt"
+    name: "pipx @ algorithmic-exercises/ requirements*.txt"
     uses: ./.github/workflows/run.yml
     with:
       audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.txt
@@ -30,14 +30,20 @@ jobs:
 
   algorithmic-exercises_requirements_require-hashes:
     needs: default
-    name: "pipx -r algorithmic-exercises/ requirements.poetry.*.txt"
+    name: "pipx @ algorithmic-exercises/ requirements.poetry.*.txt"
     uses: ./.github/workflows/run.yml
     with:
       pip-audit_cli_arguments: "--require-hashes --disable-pip"
+      audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.poetry.dev.txt
+      release-requirements-file: ./python/algorithmic-exercises_pip/requirements.poetry.main.txt
+      continue-on-error: true
 
-      # audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.txt # TODO?
-      audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.poetry.dev.txt # XXX?
-
+  algorithmic-exercises_requirements_optimal:
+    needs: default
+    name: "pipx @ algorithmic-exercises: ideal"
+    uses: ./.github/workflows/run.yml
+    with:
+      audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.txt
       release-requirements-file: ./python/algorithmic-exercises_pip/requirements.poetry.main.txt
       continue-on-error: true
 
@@ -72,7 +78,7 @@ jobs:
           - uv
           - misc1
 
-    name: "pipx -r ${{ matrix.example }}"
+    name: "pipx install -r ${{ matrix.example }}"
     uses: ./.github/workflows/run.yml
     with:
       audit-requirements-file: ./python/${{ matrix.example }}/requirements.pipx.txt
