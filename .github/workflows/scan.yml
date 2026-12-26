@@ -164,16 +164,14 @@ jobs:
       - name: pipx install pip-audit
         run: pipx install pip-audit
 
-      # - uses: percebus/github-actions-pip-audit/.github/actions/scan@main # TODO
-      - uses: percebus/github-actions-pipx/.github/actions/run_pip-audit@main # XXX
+      - uses: percebus/github-actions-pip-audit/.github/actions/scan@main
         continue-on-error: true
         with:
           requirements-file: ${{ inputs.audit-requirements-file }}
           pip-audit_cli_arguments: ${{ inputs.pip-audit_cli_arguments }}
           continue-on-error: "true"
 
-      # - uses: percebus/github-actions-pip-audit/.github/actions/scan@main # TODO
-      - uses: percebus/github-actions-pipx/.github/actions/run_pip-audit@main # XXX
+      - uses: percebus/github-actions-pip-audit/.github/actions/scan@main
         if: ${{ inputs.release-requirements-file != '' }}
         continue-on-error: ${{ fromJSON(format('{0}', inputs.continue-on-error)) }}
         with:
