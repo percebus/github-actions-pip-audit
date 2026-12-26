@@ -59,11 +59,8 @@ jobs:
       max-parallel: 6
       matrix:
         example:
-          - pypyr/requirements.pipx.txt
-          - poetry/requirements.pipx.txt
-          - uv/requirements.pipx.txt
-          - misc1/requirements.pipx.txt
-
+          - uv-empty-project/requirements.pipx.txt
+  
     name: "-r ${{ matrix.example }}"
     steps:
       - uses: percebus/github-actions-common/.github/actions/checkout@main

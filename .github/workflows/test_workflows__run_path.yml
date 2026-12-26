@@ -21,6 +21,10 @@ jobs:
     with:
       project_path: ./python/uv-empty-pyproject
 
+  root:
+    needs: default
+    uses: ./.github/workflows/run_path.yml
+
   #
   python__matrix:
     needs: default
