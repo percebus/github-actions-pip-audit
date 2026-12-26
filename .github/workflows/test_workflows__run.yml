@@ -34,7 +34,7 @@ jobs:
     uses: ./.github/workflows/run.yml
     with:
       pip-audit_cli_arguments: "--require-hashes --disable-pip"
-      
+
       # audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.txt # TODO?
       audit-requirements-file: ./python/algorithmic-exercises_pip/requirements.poetry.dev.txt # XXX?
 

@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 jobs:
-  github-actions-pipx:
+  github-actions-pip-audit:
     uses: ./.github/workflows/dependency-review.yml
     name: github-actions-pip-audit
     permissions:

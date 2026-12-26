@@ -60,7 +60,7 @@ jobs:
       matrix:
         example:
           - uv-empty-project/requirements.pipx.txt
-  
+
     name: "-r ${{ matrix.example }}"
     steps:
       - uses: percebus/github-actions-common/.github/actions/checkout@main
@@ -148,7 +148,6 @@ jobs:
       - uses: percebus/github-actions-python/.github/actions/setup@main
       - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: percebus/github-actions-pip/.github/actions/install-upgrade@main
-      - uses: percebus/github-actions-pipx/.github/actions/setup@main
       - uses: $/.github/actions/run
         with:
           requirements-file: ./python/algorithmic-exercises_pip/${{ matrix.example }}

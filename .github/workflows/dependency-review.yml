@@ -78,7 +78,7 @@ jobs:
   dependency-review:
     # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
     uses: percebus/github-actions-compliance/.github/workflows/dependency-review.yml@main
-    with:
+    secrets:
       ssh-private-key: ${{ secrets.ssh-private-key }}
     permissions:
       contents: read
@@ -89,10 +89,11 @@ jobs:
   pip-audit:
     uses: ./.github/workflows/run.yml
     name: pipx
-    with:
+    secrets:
       # github-actions-common/.../checkout
       ssh-private-key: ${{ secrets.ssh-private-key }}
-
+    
+    with:
       # github-actions-python/.../setup
       python-version-file: ${{ inputs.python-version-file }}
       python-version: ${{ inputs.python-version }}
