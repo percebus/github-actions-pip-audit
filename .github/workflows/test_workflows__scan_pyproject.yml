@@ -52,4 +52,4 @@ jobs:
     name: ${{ matrix.example }}
     uses: ./.github/workflows/scan_pyproject.yml
     with:
-      project_path: ./python/pyproject/algorithmic/exercises${{ matrix.example }}
+      project_path: ./python/pyproject/${{ matrix.example }}
