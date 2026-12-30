@@ -18,13 +18,21 @@ inputs:
 
 runs:
   using: composite
+
+  # TODO? use gh-action-pip-audit? SEE: https://github.com/pypa/gh-action-pip-audit
   steps:
     - run: cat ${{ inputs.requirements-file }}
       shell: bash
       name: cat ${{ inputs.requirements-file }}
 
-    # TODO? use gh-action-pip-audit? SEE: https://github.com/pypa/gh-action-pip-audit
-    - run: pip-audit --requirement ${{ inputs.requirements-file }} ${{ inputs.pip-audit_cli_arguments }}
-      name: pip-audit -r ${{ inputs.requirements-file }}
+    - name: pip-audit -r ${{ inputs.requirements-file }}
+      if: ${{ inputs.continue-on-error == 'true' }}
+      run: pip-audit --requirement ${{ inputs.requirements-file }} ${{ inputs.pip-audit_cli_arguments }} || echo "::warning::pip-audit found vulnerabilities!"
       shell: bash
-      continue-on-error: ${{ inputs.continue-on-error == 'true' }}
+      continue-on-error: true
+
+    - name: pip-audit -r ${{ inputs.requirements-file }}
+      if: ${{ inputs.continue-on-error != 'true' }}
+      run: pip-audit --requirement ${{ inputs.requirements-file }} ${{ inputs.pip-audit_cli_arguments }}
+      shell: bash
+      continue-on-error: false
